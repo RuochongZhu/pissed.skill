@@ -4,13 +4,29 @@
 
 > *Humans have to piss. Well, GPT never gets pissed.*
 
-Your quota resets in two hours. You have a backlog and somewhere else to be. Give `$pissed` the list. This Codex skill adjusts the number of parallel chats based on time left, actual usage and the quality of the work. **If one chat needs your approval, the others can keep working on independent tasks.**
+**You have 60% of your weekly quota left, two hours until it refreshes, six documents to review and a meeting starting now.**
+
+Go straight to `$pissed`. Tell it what to finish, how much quota to keep and how to check the work. It schedules parallel Codex chats around your account’s next refresh.
+
+- **How many chats should run?** It adjusts the count within your cap as time, usage and review results change.
+- **What if one file needs approval?** It notes the missing permission so the other chats can keep reviewing the remaining five.
+- **What’s waiting after the meeting?** One checklist with links to the reports, evidence for each finding and decisions that still need you.
 
 [Download the skill](https://github.com/RuochongZhu/pissed.skill/releases/latest/download/pissed.zip) · [Quick start](#quick-start) · [Pacing demo](#pacing-demo) · [Workflow](#workflow) · [中文](README.md)
 
 ![A cartoon Jensen Huang takes a bathroom break while a computer in sneakers types at full sprint on a treadmill.](assets/pissed.png)
 
 *AI-generated parody. No endorsement by the person depicted or his company is implied.*
+
+## Which skill do I need?
+
+| Your situation | What to use |
+| --- | --- |
+| Your own quota refresh is coming up, or you have a delivery deadline. | **Use `$pissed` on its own.** Pick the quota window or set a deadline. It schedules and checks the work. |
+| Following announcements about extra resets takes time, and it’s easy to forget one. | **Use `$pedal` (Pedal Shoes Off) on its own.** It tracks Tibo’s public posts and reminds you in local time. With cross-chat reminders enabled, you can also see a notice when you next message another local chat. |
+| You hear about an extra reset and want to line up work before bed. | **Start with `$pedal`, then use `$pissed`.** The alert starts no work. Ask for a plan and decide whether to run it. A reset can arrive early, so put the most important tasks first. |
+
+This repository’s download contains only `$pissed`. It works independently. The optional companion skill `$pedal` is installed separately.
 
 ## Quick start
 
