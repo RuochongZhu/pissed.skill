@@ -12,7 +12,7 @@ Open the chat where you’ve been looking for work or researching a question. Te
 - **By 6 am · Save the work.** As the night goes on, `$pissed` adjusts the number of parallel chats based on time, usage and review results. It saves new findings, evidence and next steps before the refresh.
 - **8 am · Get the update you scheduled.** Wake up to a short note in the same chat. See what changed, decide which lead is worth pursuing and pick up the conversation there.
 
-[Download the skill](https://github.com/RuochongZhu/pissed.skill/releases/latest/download/pissed.zip) · [Quick start](#quick-start) · [Pacing demo](#pacing-demo) · [Workflow](#workflow) · [中文](README.md)
+[Download the skill](https://github.com/RuochongZhu/pissed.skill/releases/latest/download/pissed.zip) · [Quick start](#quick-start) · [Pacing demo](#pacing-demo) · [Workflow](#workflow) · [Parallel work](#long-running-parallel-work) · [中文](README.md)
 
 ![A cartoon Jensen Huang takes a bathroom break while a computer in sneakers types at full sprint on a treadmill.](assets/pissed.png)
 
@@ -128,5 +128,20 @@ An authorized reset check can stay scheduled if work finishes early. Cancelling 
 ## Before you step away
 
 - **Check what Codex can run.** Parallel chats, scheduled reviews, usage readings and redemption each require the corresponding Codex tools. Local scripts only calculate targets and track work. Shared usage and delayed readings can affect the final balance.
-- **A locked desktop can block clicks.** Local computation and authorized APIs may continue while your computer is awake. Sleep, lost connectivity or quitting Codex can interrupt supervision. The skill never unlocks your device, approves prompts or changes settings on its own.
 - **You choose the inputs.** The skill ships without personal data or preset tasks. Other conversations are out of scope by default. Keep run records in your local workspace and leave private inputs, credentials and databases out of version control.
+
+## Long-running parallel work
+
+Suppose a careers site asks you to sign in again overnight. In the morning, you want the openings from other employers and a note telling you which page still needs your attention. Here’s how `$pissed` handles that and other common interruptions.
+
+| What can go wrong | How `$pissed` handles it | What you can do |
+| --- | --- | --- |
+| **A chat lacks a tool or source** | Each worker runs its own read-only preflight to check tools, inputs and access. A successful check in one chat covers only that chat. | Specify the folders, sites and sources this run can use. |
+| **The screen locks during a desktop task** | Preflight distinguishes screen saver locks, display sleep and computer sleep. It flags steps that need clicks and prioritizes independent work that can continue while locked. | Sign in where needed before stepping away. The skill never unlocks your device or fakes activity to keep it awake. |
+| **The computer sleeps, the network drops or Codex quits** | It flags local runtime risks up front. When work resumes, it checks records and saved results before picking up unfinished tasks. | Keep the computer awake, Codex running and required connections available. Scheduled checks can be delayed while offline. |
+| **Lots of chats, nobody following up** | One chat supervises each run. With monitoring enabled, it checks progress, usage and blockers every five minutes and at key events, then assigns independent work to available chats. | Specify which chats it may reuse, how many it may open and the concurrency cap. |
+| **One chat needs permission** | It records the step awaiting approval and pauses work that depends on it. Other chats can still check public listings while a careers site waits for sign-in. | Review pending decisions when you return. The skill cannot approve on your behalf or treat silence as consent. |
+| **A quiet chat might still be working** | After ten minutes without progress, it checks for ongoing computation. If dispatch times out, it checks receipts and outputs before retrying. It avoids resubmitting actions with unknown outcomes. | Check the original service if an external action still has no verifiable outcome. |
+| **Chats duplicate work or overwrite each other** | Each task has a unique ID and a single owner before dispatch. Only one chat writes to a shared file. Other chats save separate results. | Choose an output folder and identify records to preserve. |
+| **Too many chats drain quota or too few leave time unused** | It adjusts concurrency using time left, usage and review results. It slows near the reserve and stops new assignments at the reserve or deadline. | Set a deadline and reserve. In-flight work and reporting delays can affect the final balance. |
+| **Results drift from the goal or lack evidence** | The supervisor checks outputs against the original request and prioritizes fixes after a failed review. The handoff separates verified results, open questions and unfinished work. | Define what counts as evidence, such as an employer’s original listing or a paper citation for each claim. |
