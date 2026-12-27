@@ -4,13 +4,13 @@
 
 > *Humans have to piss. Well, GPT never gets pissed.*
 
-**You have 60% of your weekly quota left, two hours until it refreshes, six documents to review and a meeting starting now.**
+**It’s 1 am. You’re ready for bed. You have 60% of your weekly quota left, and it refreshes at 6 am.**
 
-Go straight to `$pissed`. Tell it what to finish, how much quota to keep and how to check the work. It schedules parallel Codex chats around your account’s next refresh.
+Open the chat where you’ve been looking for work or researching a question. Tell `$pissed` which lead to follow and how much quota to keep in reserve. Codex can spend the next five hours building on what you’ve already learned.
 
-- **How many chats should run?** It adjusts the count within your cap as time, usage and review results change.
-- **What if one file needs approval?** It notes the missing permission so the other chats can keep reviewing the remaining five.
-- **What’s waiting after the meeting?** One checklist with links to the reports, evidence for each finding and decisions that still need you.
+- **1 am · Pick a direction.** Check your shortlist of employers for new openings, or follow up on two papers in your notes that disagree.
+- **By 6 am · Save the work.** As the night goes on, `$pissed` adjusts the number of parallel chats based on time, usage and review results. It saves new findings, evidence and next steps before the refresh.
+- **8 am · Get the update you scheduled.** Wake up to a short note in the same chat. See what changed, decide which lead is worth pursuing and pick up the conversation there.
 
 [Download the skill](https://github.com/RuochongZhu/pissed.skill/releases/latest/download/pissed.zip) · [Quick start](#quick-start) · [Pacing demo](#pacing-demo) · [Workflow](#workflow) · [中文](README.md)
 
@@ -22,9 +22,9 @@ Go straight to `$pissed`. Tell it what to finish, how much quota to keep and how
 
 | Your situation | What to use |
 | --- | --- |
-| Your own quota refresh is coming up, or you have a delivery deadline. | **Use `$pissed` on its own.** Pick the quota window or set a deadline. It schedules and checks the work. |
+| Your quota refreshes soon and you’d like to make progress overnight. | **Use `$pissed` on its own.** Choose a lead in your ongoing chat and wrap up by your account’s scheduled refresh. |
 | Following announcements about extra resets takes time, and it’s easy to forget one. | **Use `$pedal` (Pedal Shoes Off) on its own.** It tracks Tibo’s public posts and reminds you in local time. With cross-chat reminders enabled, you can also see a notice when you next message another local chat. |
-| You hear about an extra reset and want to line up work before bed. | **Start with `$pedal`, then use `$pissed`.** The alert starts no work. Ask for a plan and decide whether to run it. A reset can arrive early, so put the most important tasks first. |
+| You hear about an extra reset and want to use your remaining quota for research. | **Start with `$pedal`, then use `$pissed`.** The alert starts no work. You pick the question to pursue in your research chat. |
 
 This repository’s download contains only `$pissed`. It works independently. The optional companion skill `$pedal` is installed separately.
 
@@ -32,37 +32,49 @@ This repository’s download contains only `$pissed`. It works independently. Th
 
 1. [Download pissed.zip](https://github.com/RuochongZhu/pissed.skill/releases/latest/download/pissed.zip). Unzip it and place the `pissed/` folder in `~/.codex/skills/`. Check any existing version before replacing it.
 2. Make sure Python 3.9 or later is available. The scripts use only the standard library.
-3. Open a new Codex chat and paste this prompt.
+3. In an ongoing chat where `$pissed` is available, specify the notes and sources it can use this time. If you need to start a new chat, share your last progress file.
+
+**For a job search**
 
 ```text
-$pissed I'm stepping away. Ask me in one round about tasks, allowed inputs,
-acceptance criteria, where to save results, deadline, quota reserve and
-how many chats you may open. Wait for my confirmation before starting.
+$pissed Continue the job search in this chat using my previous role and location
+preferences. Check my application tracker for duplicates. Start with the employers
+on my shortlist, then use terms from promising openings to find related roles.
+Keep the original links, reasons each role fits and any conditions I need to review.
+Screen only. Do not apply or contact anyone.
 ```
 
-**Already have a plan?** Give it all in one message. Here’s a documentation review you can adapt to your own tasks and materials.
+**For research**
 
 ```text
-$pissed Review the Markdown files in docs/ before the next scheduled refresh.
-Reserve 10% of my quota. Use only this repository. Open two chats, up to six.
-Check broken relative links first, then duplicate sections.
-Save a separate report per file in review/. Leave the originals untouched.
-For each issue include the file, line number, original text and a suggested fix.
-If you can't read a file, note why and move on. Finish with an index of
-verified issues, open questions and unfinished work.
+$pissed Pick up the two papers with conflicting results from our literature notes.
+Compare their samples and methods, then follow citations for possible explanations.
+Record evidence on both sides, with sources and locations in the original papers.
+If a full text is unavailable, mark it unverified and keep checking other sources.
 ```
 
-## What you come back to
+**Add tonight’s instructions to either prompt.** This example assumes it’s 1 am and your account shows a 6 am refresh. All times are local.
 
-Suppose one file requires extra permission. Codex can finish reviewing the others and leave a handoff like this illustrative example.
+```text
+Keep 10% of my quota in reserve. Start with one worker chat and use up to three.
+Wrap up before the 6 am refresh or sooner if you reach the reserve. Append the
+findings and open questions to progress.md in this project. Preserve prior entries.
+At 8 am, send an update in this chat only. Do not restart work.
+Confirm before I go to bed that the reminder is scheduled.
+```
 
-| Status | Finding | Evidence or next step |
+The 8 am notification requires scheduled tasks in Codex and a separate reminder set before bed. Sleep or quitting the app may delay it. Each run uses only the sources and permissions you specify.
+
+## What you might see at 8 am
+
+These are illustrative updates from two ongoing chats.
+
+| Chat | Overnight progress | Where to pick up |
 | --- | --- | --- |
-| Verified | Broken link in the setup guide | `docs/setup.md:18` points to a missing `start.md`. Suggested fix in `review/setup.md`. |
-| Needs a decision | Two pages repeat the same setup steps | Compare `docs/faq.md:42` and `docs/setup.md:6`. Should both pages keep the instructions? |
-| Blocked | No access to the release guide | Resume with `docs/release.md` once you approve access. |
+| Job search | Four new openings remain after removing duplicates and past applications. Two use job titles you hadn’t searched for. | Review those two roles and decide whether to add the titles to future searches. |
+| Research | One paper measured effects after 7 days and the other after 90. Both passages are marked in the notes. Whether timing explains the disagreement remains open. | Look for a study reporting both time points to test the explanation. |
 
-Each chat checks its own tools, permissions and inputs before starting. Tasks get unique IDs, and only one chat writes to a given file. If the outcome of an action is unclear, Codex checks for evidence before doing anything that might duplicate it.
+Next time, ask `$pissed` to read `progress.md` and follow the lead you chose. Each run has a deadline, and the record grows from one session to the next.
 
 ## Pacing demo
 
